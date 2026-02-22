@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApplySmart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+
+  <!-- ── Header ──────────────────────────────────────────────────────────── -->
+  <header class="header">
+    <div class="logo">
+      <div class="logo-icon">✦</div>
+      <span class="logo-text">ApplySmart</span>
+    </div>
+    <button class="icon-btn" id="btn-settings" title="Settings" aria-label="Toggle Settings">⚙️</button>
+  </header>
+
+  <!-- ── Settings Panel ──────────────────────────────────────────────────── -->
+  <div class="content" id="settings-panel-wrapper">
+    <div class="settings-panel" id="settings-panel" role="region" aria-label="Settings">
+      <span class="settings-title">⚙ Settings</span>
+      <div class="form-group">
+        <label for="api-key">Gemini API Key</label>
+        <input
+          type="password"
+          id="api-key"
+          placeholder="AIza…"
+          autocomplete="off"
+          spellcheck="false"
+        />
+      </div>
+      <button class="btn btn-save" id="btn-save-key">Save Key</button>
+    </div>
+  </div>
+
+  <!-- ── Main Content ─────────────────────────────────────────────────────── -->
+  <div class="content">
+
+    <!-- Job Description -->
+    <div class="form-group">
+      <div style="display:flex; align-items:center; justify-content:space-between;">
+        <label for="job-desc">Job Description / Company Info</label>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <span class="scrape-badge" id="scrape-badge">✓ Auto-filled</span>
+          <button class="btn btn-scrape" id="btn-scrape" title="Re-scrape this page">↻ Scrape Page</button>
+        </div>
+      </div>
+      <textarea
+        id="job-desc"
+        rows="6"
+        placeholder="Paste job description or company info here, or click ↻ to auto-fill from the current page…"
+      ></textarea>
+    </div>
+
+    <!-- My Profile -->
+    <div class="form-group">
+      <label for="my-profile">My Profile / Background</label>
+      <textarea
+        id="my-profile"
+        rows="5"
+        placeholder="Describe yourself: your skills, experience, interests, what you love building… This is saved automatically."
+      ></textarea>
+    </div>
+
+    <!-- Max characters row + Generate button -->
+    <div class="row">
+      <div class="form-group char-limit-group">
+        <label for="max-chars">Max Characters</label>
+        <input
+          type="number"
+          id="max-chars"
+          value="300"
+          min="100"
+          max="2000"
+          step="50"
+        />
+      </div>
+      <button class="btn btn-primary" id="btn-generate" style="flex:1;">
+        <span id="btn-generate-text">✦ Generate Answer</span>
+        <span class="spinner" id="spinner" style="display:none;"></span>
+      </button>
+    </div>
+
+    <!-- Status / Error messages -->
+    <div class="status-msg" id="status-msg" role="alert"></div>
+
+    <!-- Output -->
+    <div class="output-wrapper" id="output-wrapper">
+      <div class="output-header">
+        <label for="output-text">Generated Answer</label>
+        <span class="char-count" id="char-count">0 / 300 characters</span>
+      </div>
+      <textarea
+        id="output-text"
+        rows="6"
+        placeholder="Your answer will appear here…"
+      ></textarea>
+      <button class="btn btn-secondary" id="btn-copy">📋 Copy to Clipboard</button>
+    </div>
+
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
